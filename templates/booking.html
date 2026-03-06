@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+Booking
+{% endblock title %}
+
+{% block content %}
+<div style="font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #e0f7fa, #ffffff);">
+
+    <!-- Intro Section -->
+    <div class="text-center py-5 fade-in">
+        <h1 style="font-size: 48px; font-weight: bold; color: #00695c; margin-bottom: 15px;">
+            Book Your Appointment
+        </h1>
+        <p style="font-size: 20px; color: #444; max-width: 750px; margin: 0 auto;">
+            At <b>Defender Hospital</b>, we combine world-class healthcare expertise with compassion.  
+            Our online booking system ensures that you can schedule your appointment in just a few clicks.
+        </p>
+    </div>
+
+    <!-- Our Commitment Section -->
+    <div class="container my-5 slide-up" style="max-width: 900px;">
+        <h2 class="text-center mb-4" style="color:#004d40; font-weight:bold;">🌿 Our Commitment</h2>
+        <p style="font-size:18px; text-align:justify; color:#333;">
+            At Defender Hospital, we don’t just treat patients, we nurture trust and provide a healing environment.  
+            Our commitment is towards <b>advanced medical care</b>, <b>affordable treatment</b>, and <b>compassionate service</b> for every individual.
+        </p>
+        <ul style="font-size: 17px; line-height: 1.8; color:#444; margin-top: 20px;">
+            <li>✅ Affordable healthcare without compromising on quality.</li>
+            <li>✅ Transparent communication with patients & families.</li>
+            <li>✅ Latest medical technology and procedures.</li>
+            <li>✅ Focus on preventive healthcare and wellness.</li>
+        </ul>
+    </div>
+
+    <!-- Health Tips Section -->
+    <div class="container my-5 fade-in" style="background:#f1f8e9; border-radius:12px; padding:30px; box-shadow:0 6px 15px rgba(0,0,0,0.1); max-width:900px;">
+        <h2 class="text-center mb-4" style="color:#2e7d32; font-weight:bold;">💡 Daily Health Tips</h2>
+        <p style="text-align:center; font-size:17px; color:#333; margin-bottom:20px;">
+            Small steps every day can make a big difference to your health.  
+            Here are some quick tips:
+        </p>
+        <ul style="font-size:16px; color:#444; line-height:1.8; list-style:disc inside;">
+            <li>Drink at least 8 glasses of water daily 💧</li>
+            <li>Take a 15-minute walk after meals 🚶</li>
+            <li>Limit processed sugar and fried foods 🍎</li>
+            <li>Practice deep breathing or meditation 🧘</li>
+            <li>Get regular health checkups ✅</li>
+        </ul>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="container my-5 slide-up" style="max-width: 900px;">
+        <h2 class="text-center mb-4" style="color:#004d40; font-weight:bold;">❓ Frequently Asked Questions</h2>
+        <div style="border-radius:8px; overflow:hidden;">
+            <details style="padding:15px; border:1px solid #ccc; margin-bottom:10px; border-radius:6px; background:white;">
+                <summary style="font-weight:bold; cursor:pointer;">How do I reschedule my appointment?</summary>
+                <p style="margin-top:10px; color:#444;">You can call our support desk or use the confirmation email link to reschedule your appointment easily.</p>
+            </details>
+            <details style="padding:15px; border:1px solid #ccc; margin-bottom:10px; border-radius:6px; background:white;">
+                <summary style="font-weight:bold; cursor:pointer;">Can I book an appointment for someone else?</summary>
+                <p style="margin-top:10px; color:#444;">Yes, you can book on behalf of your family member by filling in their details in the booking form.</p>
+            </details>
+            <details style="padding:15px; border:1px solid #ccc; margin-bottom:10px; border-radius:6px; background:white;">
+                <summary style="font-weight:bold; cursor:pointer;">What should I carry for my first visit?</summary>
+                <p style="margin-top:10px; color:#444;">Please bring your ID proof, medical history, and any previous prescriptions or reports.</p>
+            </details>
+        </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <div class="container py-5 slide-up">
+        <h2 class="text-center mb-4" style="color:#004d40; font-weight:bold;">💬 What Our Patients Say</h2>
+        <div class="row">
+            <div class="col-md-4 p-3">
+                <div class="card shadow border-0 rounded-4 p-4">
+                    <p>"Defender Hospital provided exceptional care! Booking was so easy and quick."</p>
+                    <b>- Ramesh K.</b>
+                </div>
+            </div>
+            <div class="col-md-4 p-3">
+                <div class="card shadow border-0 rounded-4 p-4">
+                    <p>"The doctors are truly professional. The online system saved me a lot of time."</p>
+                    <b>- Anita P.</b>
+                </div>
+            </div>
+            <div class="col-md-4 p-3">
+                <div class="card shadow border-0 rounded-4 p-4">
+                    <p>"I highly recommend Defender Hospital. Best service and compassionate staff."</p>
+                    <b>- Sunil M.</b>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Form Section -->
+    <div id="bookingForm" class="container-fluid d-flex justify-content-center align-items-center fade-in" style="min-height: 100vh; padding: 50px 0;">
+        <div class="card shadow-lg p-4 rounded-4" style="max-width: 650px; width: 100%; border: none; background: #ffffff;">
+            <div class="card-body">
+                <h2 class="text-center mb-4 fw-bold text-primary" 
+                    style="font-size: 2.5rem; margin-bottom: 1em; text-shadow: 0 0 5px #5d7b99ff, 0 0 5px #4b5153ff;">
+                    Make An Appointment
+                </h2>
+                
+                <form action="" method="post">
+                    {% csrf_token %}
+                    <div style="margin-bottom: 15px;">
+                        {{ form|crispy }}
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" 
+                                class="btn btn-primary btn-lg rounded-pill shadow-sm"
+                                style="background: linear-gradient(to right,#0d6efd, #007bff); border: none; transition: all 0.3s;">
+                            Submit
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<style>
+/* Smooth Scroll */
+html { scroll-behavior: smooth; }
+
+/* Inputs */
+input, select, textarea {
+  border-radius: 12px !important;
+  padding: 12px !important;
+  border: 1px solid #ccc !important;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #0d6efd !important;
+  box-shadow: 0 0 8px rgba(13, 110, 253, 0.3) !important;
+}
+
+/* Animations */
+.fade-in { animation: fadeIn 1.2s ease-in; }
+.slide-up { animation: slideUp 1.2s ease-in-out; }
+.hover-scale:hover { transform: scale(1.05); transition: transform 0.3s; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+{% endblock content %}

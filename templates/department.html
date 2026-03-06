@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %} Department {% endblock title %}
+
+{% block content %}
+
+<style>
+
+/* Page Background */
+body{
+    background: linear-gradient(135deg,#e3f2fd,#f8fbff);
+}
+
+/* Heading */
+.department-heading{
+    font-size:40px;
+    font-weight:bold;
+    margin-top:30px;
+    color:#0d6efd;
+    letter-spacing:1px;
+}
+
+/* Department Card */
+.department-card{
+    background:white;
+    border-radius:15px;
+    padding:25px;
+    margin:25px auto;
+    width:70%;
+    box-shadow:0 8px 25px rgba(0,0,0,0.1);
+    transition:all 0.4s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+/* Hover Animation */
+.department-card:hover{
+    transform:translateY(-10px) scale(1.02);
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+/* Decorative Top Border */
+.department-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    height:6px;
+    width:100%;
+    background:linear-gradient(90deg,#0d6efd,#00c6ff);
+}
+
+/* Department Name */
+.department-name{
+    font-size:28px;
+    font-weight:600;
+    color:#198754;
+}
+
+/* Description */
+.department-desc{
+    font-size:17px;
+    color:#555;
+    margin-top:10px;
+}
+
+/* Button */
+.learn-btn{
+    margin-top:15px;
+    padding:8px 20px;
+    border:none;
+    border-radius:25px;
+    background:#0d6efd;
+    color:white;
+    transition:0.3s;
+}
+
+.learn-btn:hover{
+    background:#084298;
+    transform:scale(1.05);
+}
+
+/* Animation when page loads */
+.fade-in{
+    animation:fadeInUp 1s ease;
+}
+
+@keyframes fadeInUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+
+<h1 class="text-center department-heading">Our Medical Departments</h1>
+<hr class="w-50 mx-auto mb-5">
+
+{% for d in dept %}
+
+<div class="department-card text-center fade-in">
+
+```
+<h2 class="department-name">🏥 {{d.dep_name}}</h2>
+
+<p class="department-desc">
+    {{d.dep_description}}
+</p>
+
+<p class="text-muted">
+    Our {{d.dep_name}} department is equipped with modern medical technology
+    and experienced specialists dedicated to providing the best patient care.
+    We ensure accurate diagnosis, advanced treatments, and compassionate care
+    for every patient who visits our hospital.
+</p>
+
+<button class="learn-btn">Learn More</button>
+```
+
+</div>
+
+{% endfor %}
+
+{% endblock content %}

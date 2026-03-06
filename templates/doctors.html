@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}
+Doctors - Defender Hospital
+{% endblock title %}
+
+{% block content %}
+
+<section class="doctor-section py-5">
+
+<div class="container">
+
+<h1 class="text-center doctor-title mb-5">Meet Our Expert Doctors</h1>
+
+<div class="row justify-content-center">
+
+{% for d in doctors %}
+
+<div class="col-md-4 col-lg-3">
+
+<div class="card doctor-card text-center">
+
+<div class="img-container">
+<img src="{{d.doc_image.url}}" class="card-img-top doctor-img" alt="">
+</div>
+
+<div class="card-body">
+
+<h5 class="card-title">{{d.doc_name}}</h5>
+
+<p class="card-text">{{d.doc_spec}}</p>
+
+<span class="dept-badge">{{d.dep_name}} Department</span>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</section>
+
+
+<style>
+
+/* PAGE BACKGROUND */
+
+.doctor-section{
+background: linear-gradient(135deg,#eef6ff,#ffffff);
+}
+
+/* TITLE */
+
+.doctor-title{
+font-size:42px;
+font-weight:bold;
+color:#0056b3;
+text-shadow:0 0 10px rgba(0,86,179,0.3);
+}
+
+/* CARD */
+
+.doctor-card{
+border:none;
+border-radius:18px;
+overflow:hidden;
+transition:all 0.4s ease;
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+margin-bottom:30px;
+}
+
+/* CARD HOVER EFFECT */
+
+.doctor-card:hover{
+transform:translateY(-12px) scale(1.03);
+box-shadow:0 18px 40px rgba(0,0,0,0.25);
+}
+
+/* IMAGE CONTAINER */
+
+.img-container{
+overflow:hidden;
+}
+
+/* DOCTOR IMAGE */
+
+.doctor-img{
+height:260px;
+width:100%;
+object-fit:cover;
+transition:transform 0.6s ease;
+}
+
+/* IMAGE ZOOM */
+
+.doctor-card:hover .doctor-img{
+transform:scale(1.1);
+}
+
+/* NAME */
+
+.card-title{
+font-weight:600;
+color:#2c3e50;
+}
+
+/* SPECIALIZATION */
+
+.card-text{
+color:#6c757d;
+font-size:15px;
+}
+
+/* DEPARTMENT BADGE */
+
+.dept-badge{
+display:inline-block;
+margin-top:10px;
+padding:6px 14px;
+background:#0056b3;
+color:white;
+border-radius:20px;
+font-size:14px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width:768px){
+
+.doctor-title{
+font-size:32px;
+}
+
+}
+
+</style>
+
+{% endblock content %}
